@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-from datetime import datetime
+from datetime import datetime, time as dt_time
 import time
 
 # ----------------------------
@@ -31,7 +31,11 @@ with col1:
     distance = st.number_input("Distance (km)", min_value=0.0, value=5.0, step=0.1)
 
 with col2:
-    order_datetime = st.datetime_input("Order Date & Time", datetime.now())
+    # Separate date and time inputs for compatibility
+    order_date = st.date_input("Order Date", datetime.now().date())
+    order_time = st.time_input("Order Time", dt_time(12, 0))
+    order_datetime = datetime.combine(order_date, order_time)
+
     weather = st.selectbox("Weather Condition", ["Sunny", "Rainy", "Cloudy", "Foggy", "Stormy"])
     traffic = st.selectbox("Traffic Level", ["Low", "Medium", "High", "Jam"])
     vehicle = st.selectbox("Vehicle Type", ["Bike", "Car", "Scooter", "Van"])
@@ -62,7 +66,7 @@ if st.button("🚀 Predict Delivery Time"):
     st.success(f"🕒 **Estimated Delivery Time:** {predicted_time} hours")
     st.info(f"_(Based on entered details — this is a simulated result for demo purposes.)_")
 
-    # Optional additional info card
+    # Optional summary section
     with st.expander("📊 View Order Summary"):
         st.write(pd.DataFrame({
             "Feature": [
@@ -77,3 +81,5 @@ if st.button("🚀 Predict Delivery Time"):
 
 st.markdown("---")
 st.caption("Developed as part of Internship Project — Application Development Module")
+
+

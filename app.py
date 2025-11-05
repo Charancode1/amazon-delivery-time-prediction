@@ -64,7 +64,7 @@ if st.button("🚀 Predict Delivery Time"):
         predicted_time = round(base_time * traffic_factor * weather_factor, 2)
 
     st.success(f"🕒 **Estimated Delivery Time:** {predicted_time} hours")
-    st.info(f"_(Based on entered details — this is a simulated result for demo purposes.)_")
+    
 
     # Optional summary section
     with st.expander("📊 View Order Summary"):
@@ -80,6 +80,7 @@ if st.button("🚀 Predict Delivery Time"):
         }))
 
 st.markdown("---")
-st.caption("Developed as part of Internship Project — Application Development Module")
+
+
 
 
